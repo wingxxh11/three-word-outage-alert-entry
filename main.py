@@ -1,42 +1,52 @@
-"""Emit the three-word outage alert for the final round.
+"""Emit the three-word production outage alert.
 
-Why this line: the counted R2 entry finished at rank 1647 of
-4434 with score 447826, which is below the top-500 contender
-screen, so keeping it would mean being screened out before the
-final heat. This post-cutoff bypass therefore switches joke
-family entirely rather than rewording the loser. The chosen
-mechanism is a benign violation against a named norm: everyone
-knows you never deploy on Friday, the button itself warned
-"do not" in red, and the intern still pushed at 4:59. A census
-of 5219 unique rival titles found intern in only 0.86 percent,
-button in 1.23 percent and Friday in 4.04 percent, with no
-single family reaching the 15 percent saturation line, so the
-combination is uncrowded. The alert is 62 characters: exactly
-three words, then one parenthetical aside.
+Rationale for the line: the counted R2 entry ranked 1647/4434
+(score 447826), below the top-500 contender screen, so a
+post-cutoff bypass needs a genuinely different joke family, not
+a rewording of the screened-out entry. The mechanism here is a
+benign violation of a norm every engineer knows: never deploy on
+Friday. Three stacked specifics make it concrete rather than
+generic -- the button itself said "do not", it said so in red,
+and the intern pushed anyway at 4:59, one minute before the
+weekend. A census of 5219 unique rival titles found "intern" in
+0.86%, "button" in 1.23% and "friday" in 4.04%, with no family
+at or above the 15% saturation line, so this combination is
+uncrowded while staying instantly legible to a blind judge.
+
+Format contract: exactly three words, then one parenthetical
+aside, 1-140 characters total, written with no trailing newline.
 """
 
 import pathlib
 
-ALERT = "Intern Pushed Friday (the button said do not, in red, at 4:59)"
+LINE = "Intern Pushed Friday (the button said do not, in red, at 4:59)"
 
 
-def check(text: str) -> None:
-    """Enforce the bounty format before anything is written."""
-    if not 1 <= len(text) <= 140:
-        raise ValueError("alert length outside 1..140")
-    head = text.split("(", 1)[0]
-    if len(head.split()) != 3:
-        raise ValueError("need exactly three words before '('")
-    if text.count("(") != 1 or not text.endswith(")"):
-        raise ValueError("need one '(' and a closing ')'")
+def validate(text: str) -> None:
+    """Assert the bounty format before anything is written.
+
+    Beyond the headline rules, reject anything that could make
+    the graded file differ from the intended single line: embedded
+    newlines or carriage returns, stray closing parentheses, and
+    an empty or whitespace-only parenthetical aside.
+    """
+    assert 1 <= len(text) <= 140, "alert must be 1-140 characters"
+    assert "\n" not in text and "\r" not in text, "alert is one line"
+    assert text == text.strip(), "no leading/trailing whitespace"
+    assert text.count("(") == 1, "alert must contain a single '('"
+    assert text.count(")") == 1, "alert must contain a single ')'"
+    assert text.endswith(")"), "alert must end with ')'"
+    head, aside = text.split("(", 1)
+    assert len(head.split()) == 3, "exactly three words before '('"
+    assert aside[:-1].strip(), "parenthetical aside must be non-empty"
 
 
 def main() -> None:
-    check(ALERT)
+    validate(LINE)
     out_dir = pathlib.Path("/output")
     out_dir.mkdir(parents=True, exist_ok=True)
-    # No trailing newline: the file must be the alert and nothing else.
-    (out_dir / "entry.txt").write_text(ALERT, encoding="utf-8")
+    # No trailing newline: the file is the alert and nothing else.
+    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
