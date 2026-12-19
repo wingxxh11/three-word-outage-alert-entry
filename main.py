@@ -1,32 +1,42 @@
-"""Write the three-word production outage alert.
+"""Emit the three-word outage alert for the final round.
 
-R2 revision after the judged round: the postmortem-reuse line
-ranked 1647 of 4434, outside the top-500 contender screen, so
-this post-cutoff entry changes mechanism family again instead of
-polishing a measured loser. The new line is a benign violation
-against a named norm: Friday deploys are forbidden, the button
-itself said do not in red, and the intern pushed at 4:59 anyway.
-Census of 5219 unique rival titles: intern appears in 0.86
-percent, button in 1.23, pushed in 0.23, and no winner family
-reaches 15 percent. 62 characters, exactly three words before
-the parenthesis.
+Why this line: the counted R2 entry finished at rank 1647 of
+4434 with score 447826, which is below the top-500 contender
+screen, so keeping it would mean being screened out before the
+final heat. This post-cutoff bypass therefore switches joke
+family entirely rather than rewording the loser. The chosen
+mechanism is a benign violation against a named norm: everyone
+knows you never deploy on Friday, the button itself warned
+"do not" in red, and the intern still pushed at 4:59. A census
+of 5219 unique rival titles found intern in only 0.86 percent,
+button in 1.23 percent and Friday in 4.04 percent, with no
+single family reaching the 15 percent saturation line, so the
+combination is uncrowded. The alert is 62 characters: exactly
+three words, then one parenthetical aside.
 """
 
-import os
+import pathlib
 
-LINE = (
-    "Intern Pushed Friday "
-    "(the button said do not, in red, at 4:59)"
-)
+ALERT = "Intern Pushed Friday (the button said do not, in red, at 4:59)"
+
+
+def check(text: str) -> None:
+    """Enforce the bounty format before anything is written."""
+    if not 1 <= len(text) <= 140:
+        raise ValueError("alert length outside 1..140")
+    head = text.split("(", 1)[0]
+    if len(head.split()) != 3:
+        raise ValueError("need exactly three words before '('")
+    if text.count("(") != 1 or not text.endswith(")"):
+        raise ValueError("need one '(' and a closing ')'")
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 140
-    assert len(LINE.split("(", 1)[0].split()) == 3
-    assert LINE.endswith(")") and LINE.count("(") == 1
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+    check(ALERT)
+    out_dir = pathlib.Path("/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # No trailing newline: the file must be the alert and nothing else.
+    (out_dir / "entry.txt").write_text(ALERT, encoding="utf-8")
 
 
 if __name__ == "__main__":
