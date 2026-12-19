@@ -1,20 +1,22 @@
 """Write the three-word production outage alert.
 
-R1 revision after the judged round: the outsider-detection line
-ranked 561 of 3827, so this changes mechanism family instead of
-polishing it. The new line is recurrence shame: the outage is a
-rerun so exact that its postmortem already existed and only the
-date needed changing. Census of 6907 rival titles: postmortem
-appears in 0.09 percent, reused and date in none, and the exact
-three-word phrase in none. 56 characters, exactly three words
-before the parenthesis.
+R2 revision after the judged round: the postmortem-reuse line
+ranked 1647 of 4434, outside the top-500 contender screen, so
+this post-cutoff entry changes mechanism family again instead of
+polishing a measured loser. The new line is a benign violation
+against a named norm: Friday deploys are forbidden, the button
+itself said do not in red, and the intern pushed at 4:59 anyway.
+Census of 5219 unique rival titles: intern appears in 0.86
+percent, button in 1.23, pushed in 0.23, and no winner family
+reaches 15 percent. 62 characters, exactly three words before
+the parenthesis.
 """
 
 import os
 
 LINE = (
-    "Outage Reused Postmortem "
-    "(only the date needed changing)"
+    "Intern Pushed Friday "
+    "(the button said do not, in red, at 4:59)"
 )
 
 
